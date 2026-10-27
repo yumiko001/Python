@@ -14,29 +14,28 @@ cola_reproduccion = [
 
 listened_songs = 0
 
-final_state = "You've listened all the playlist"
-
 for element in cola_reproduccion:
     if "AD: " in element:
         print(f"\n[Skipping ad] --> {element}")
         continue
 
-    if "ERROR: " in element:
+    elif "ERROR: " in element:
         print(f"\n[CONECTION FAILURE] --> {element}")
-        continue
 
-    if "CRITICAL: " in element:
+    elif "CRITICAL: " in element:
         print(f"\n[SYSTEM ALERT] --> {element}")
-        continue
+        break
 
-    if "SONG: " in element:
+    elif "SONG: " in element:
         print(f"\nListening: --> {element}... [OK]")
         listened_songs += 1
-        continue
+
+    else:
+        print(f"\n[UNKNOWN] --> {element}")
 
 print("")
 print("    ⊹₊˚‧︵‿₊୨ᰔ୧₊‿︵‧˚₊⊹")
 print("𝔽𝕚𝕟𝕒𝕝 𝕣𝕖𝕡𝕣𝕠𝕕𝕦𝕔𝕥𝕚𝕠𝕟 𝕣𝕖𝕡𝕠𝕣𝕥")
 print("    ⊹₊˚‧︵‿₊୨ᰔ୧₊‿︵‧˚₊⊹")
 print(f"\nSongs played successfully: {listened_songs}")
-print(f"\nFinal state: {final_state}")
+print(f"\nFinal state: Interrupted by critical battery")
