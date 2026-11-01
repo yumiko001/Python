@@ -21,7 +21,8 @@ while perfiles_registrados < maximo_perfiles:
     nombre_perfil = input(f"Introduce nombre para perfil #{perfiles_registrados + 1}: ")
     nombre_limpio = nombre_perfil.strip()
     print(f"-> Perfil '{nombre_limpio}' registrado con éxito.")
-    # NOTA DE DEPURACIÓN: El contador 'perfiles_registrados' no se incrementa.
+    perfiles_registrados += 1  # solución, se le añade el contador.
+    # NOTA DE DEPURACIÓN: El contador 'perfiles_registrados' no se incrementa
 
 # --- SELECCIÓN DE CALIDAD DE STREAMING ---
 print("\n--- CONFIGURACIÓN DE RESOLUCIÓN ---")
@@ -34,7 +35,8 @@ subtotal_suscripcion = (
 )
 
 # ERROR LÓGICO: Operación de IVA errónea
-total_con_iva = subtotal_suscripcion * 1.0 + IMPUESTO_IVA
+
+total_con_iva = subtotal_suscripcion * (1.0 + IMPUESTO_IVA)  # SOLUCION, se le agregan los parentesis
 
 print(f"\nSubtotal calculado: {subtotal_suscripcion:.2f}€")
 print(f"Total Neto con IVA: {total_con_iva:.2f}€")
@@ -52,7 +54,7 @@ es_fibra = tipo_red == "Fibra"
 print(f"\nConsumo estimado de red: {consumo_total_mbps:.1f} Mbps")
 
 # ERROR LÓGICO: Evaluación condicional invertida
-if consumo_total_mbps > 20.0 and es_fibra == True:
+if consumo_total_mbps > 20.0 and not es_fibra:
     print("⚠️ ADVERTENCIA: Alto consumo detectado. Riesgo de microcortes.")
 else:
     print("✅ Estado de conexión: Red estable para streaming simultáneo.")
