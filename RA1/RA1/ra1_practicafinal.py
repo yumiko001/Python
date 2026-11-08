@@ -136,9 +136,9 @@ while True:
                                 # PREMIO GACHA:
                                 lucky_number = int(input("Enter a lucky number to pull: "))
                                 if lucky_number % 2 == 0:
-                                    print("⭐💎 Congratulations! You got a LEGENDARY SKIN!")
+                                    print("Congratulations! You got a LEGENDARY SKIN!")
                                 else:
-                                    print("🧪 You got a common reward (Health Potion).")
+                                    print("You got a common reward (Health Potion).")
 
                         case "2":
                             actual_balance += RECHARGE_CREDITS
